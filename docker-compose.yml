@@ -1,0 +1,19 @@
+services:
+  backend:
+    build: ./backend
+    container_name: backend_api
+    restart: always
+    ports:
+      - "5000:5000"
+    environment:
+      PORT: 5000
+      MONGODB_URI: "mongodb+srv://siddalingapms100_db_user:uR4KNvfKBQh1QwIm@cluster0.barbxsf.mongodb.net/jobportal"
+
+  frontend:
+    build: ./frontend_final
+    container_name: frontend_app
+    restart: always
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
